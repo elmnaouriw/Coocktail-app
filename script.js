@@ -6,13 +6,15 @@ form.addEventListener("submit", function (e) {
         alert("Erreur De saisie");
         return;
     }
+    const container = document.querySelector(".results.cards")
+    container.innerHTML = "<p>Chargement...</p>";
     fetch(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${query}`)
         .then(response => response.json())
         .then(data => {
             afficherResultats(data.drinks);
         })
         .catch(error => {
-            console.error(error);
+            container.innerHTML = "<p>Erreur, réessayez plus tard</p>";
         });
 });
 function afficherResultats(drinks) {
