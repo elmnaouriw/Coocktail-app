@@ -1,0 +1,35 @@
+const form = document.querySelector("form");
+form.addEventListener("submit", function(e) {
+    e.preventDefault();
+    const query = document.querySelector("input").value;
+    if ( query === " " || query.length < 3 ) { 
+        alert ( "Erreur De saisie" );
+        return;
+    }
+    fetch(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${query}`)
+  .then(response => response.json())
+  .then(data => {
+    afficherResultats(data.drinks);
+  })
+  .catch(error => {
+    console.error(error);
+});
+});
+function afficherResultats(drinks) {
+    const container = document.querySelector(".results.cards");
+    container.innerHTML = "";
+    if (drinks === null) {
+        container.innerHTML = "<p>Aucun cocktail trouvé.</p>";
+        return;
+    }
+    drinks.forEach(function(cocktail) {
+        const carte = document.createElement("div");
+        carte.className = "card";
+        carte.innerHTML = `
+            <img src="${cocktail.strDrinkThumb}" alt="${cocktail.strDrink}">
+            <h3>${cocktail.strDrink}</h3>
+            <p>${cocktail.strAlcoholic}</p>
+        `;
+        container.appendChild(carte);
+    });
+}
