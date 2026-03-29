@@ -1,19 +1,19 @@
 const form = document.querySelector("form");
-form.addEventListener("submit", function(e) {
+form.addEventListener("submit", function (e) {
     e.preventDefault();
     const query = document.querySelector("input").value;
-    if ( query === " " || query.length < 3 ) { 
-        alert ( "Erreur De saisie" );
+    if (query === " " || query.length < 3) {
+        alert("Erreur De saisie");
         return;
     }
     fetch(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${query}`)
-  .then(response => response.json())
-  .then(data => {
-    afficherResultats(data.drinks);
-  })
-  .catch(error => {
-    console.error(error);
-});
+        .then(response => response.json())
+        .then(data => {
+            afficherResultats(data.drinks);
+        })
+        .catch(error => {
+            console.error(error);
+        });
 });
 function afficherResultats(drinks) {
     const container = document.querySelector(".results.cards");
@@ -22,7 +22,7 @@ function afficherResultats(drinks) {
         container.innerHTML = "<p>Aucun cocktail trouvé.</p>";
         return;
     }
-    drinks.forEach(function(cocktail) {
+    drinks.forEach(function (cocktail) {
         const carte = document.createElement("div");
         carte.className = "card";
         carte.innerHTML = `
@@ -30,6 +30,17 @@ function afficherResultats(drinks) {
             <h3>${cocktail.strDrink}</h3>
             <p>${cocktail.strAlcoholic}</p>
         `;
+        carte.addEventListener("click", function (e) {
+            afficherDetail(cocktail);
+        });
         container.appendChild(carte);
     });
+}
+function afficherDetail(cocktail) {
+    const detail = document.querySelector("#details-section");
+detail.innerHTML = `
+    <h3>${cocktail.strDrink}</h3>
+    <p><strong>Catégorie :</strong> ${cocktail.strCategory}</p>
+    <p><strong>Instructions :</strong> ${cocktail.strInstructions}</p>
+`;
 }
